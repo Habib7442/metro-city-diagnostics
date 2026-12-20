@@ -10,7 +10,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Calendar, Clock, MapPin, User, Phone, Mail, FileText, CheckCircle2, ShieldCheck, Stethoscope, Check, Layers } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { services } from '@/lib/content';
+import { services, resolveServiceSlug } from '@/lib/content';
 import doctorsData from '@/lib/doctors.json';
 import { cn } from '@/lib/utils';
 
@@ -167,7 +167,8 @@ export default function BookingForm() {
 
   // Sync with search parameters on mount / param changes
   useEffect(() => {
-    const testSlug = searchParams.get('test') || '';
+    // resolveServiceSlug keeps old shared links (e.g. ?test=mm673) working after slug renames.
+    const testSlug = resolveServiceSlug(searchParams.get('test') || '');
     const doctorId = searchParams.get('doctor') || '';
     
     if (doctorId && doctorsData.some((d) => d.id === doctorId)) {

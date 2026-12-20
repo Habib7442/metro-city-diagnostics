@@ -139,14 +139,15 @@ const slugOverrides: Record<string, string> = {
   'Doppler Study (Doppler Ultrasound Study)': 'doppler-study',
 };
 
+// Names must match labtests.json exactly.
 const featuredServicesList = [
-  'Complete Blood Count (CBC)',
+  'Complete Blood Count with ESR (CBC + ESR)',
   'Lipid Profile Test',
   'Blood Sugar Test',
   'Routine Urine Test',
   'Urine Culture Test',
-  'Liver Function Test',
-  'Kidney Function Test',
+  'Liver Function Test with GGT',
+  'Kidney Function Test with Electrolytes',
   'Thyroid Profile Test',
   'X-Ray',
   'Ultrasound',
@@ -209,7 +210,7 @@ export type Package = {
 
 export const packages: Package[] = [
   {
-    slug: 'mm673',
+    slug: 'mm-b2b-silver-health-package',
     name: 'MM B2B SILVER',
     tagline: 'Essential health screening with 7 key test profiles',
     price: 1150,
@@ -229,7 +230,7 @@ export const packages: Package[] = [
     featured: true,
   },
   {
-    slug: 'mm674',
+    slug: 'mm-b2b-gold-health-package',
     name: 'MM B2B GOLD',
     tagline: 'Comprehensive health profile with 8 key test profiles',
     price: 1250,
@@ -250,7 +251,7 @@ export const packages: Package[] = [
     featured: true,
   },
   {
-    slug: 'mm675',
+    slug: 'mm-b2b-platinum-health-package',
     name: 'MM B2B PLATINUM',
     tagline: 'Premium full body checkup with Vitamin D & B12 screening',
     price: 2250,
@@ -465,6 +466,8 @@ export const packages: Package[] = [
     featured: false,
   },
 ];
+
+export { legacyServiceSlugs, resolveServiceSlug } from './legacy-slugs';
 
 // Map packages to services so they are searchable, viewable, and bookable
 const mappedPackages: Service[] = packages.map((pkg) => {

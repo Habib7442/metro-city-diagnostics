@@ -136,7 +136,11 @@
   * Added `lib/service-answers.ts`: builds an answer-first intro and 4 FAQs per service purely from its price, preparation, sample type and turnaround (no new medical claims). Home-collection answers only for blood, urine and package categories.
   * All 38 `/services/[slug]` pages show the intro under the H1 and a per-test FAQ with `FAQPage` schema. `FaqSection` now accepts `faqs` and `title` props.
   * Added `formatINR()` to `lib/utils.ts` (used by the homepage and service answers).
-  * Note: `featuredServicesList` and `slugOverrides` in `lib/content.ts` still use the old names for CBC, LFT and KFT, so those 3 tests are not featured on the homepage. Left unchanged pending a decision (it would add 3 homepage cards).
+* GEO fixes, batch 5 (2026-12-20):
+  * `lib/content.ts`: `featuredServicesList` now uses the current names for CBC + ESR, LFT with GGT and KFT with Electrolytes, restoring them to the homepage (18 featured cards).
+  * Package slugs renamed: `mm673/674/675` → `mm-b2b-silver/gold/platinum-health-package`. Map lives in `lib/legacy-slugs.ts` (dependency-free); `next.config.ts` issues permanent 308 redirects from the old URLs; `BookingForm` resolves old `?test=` slugs via `resolveServiceSlug`.
+  * Escaped quotes/apostrophes flagged by `react/no-unescaped-entities` on the homepage and About page.
+  * Remaining lint errors are pre-existing `any` types and a setState-in-effect in the payment API routes and `BookingForm`; left for a separate change.
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.

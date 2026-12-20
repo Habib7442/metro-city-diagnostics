@@ -866,7 +866,7 @@ export default function Home() {
                     {/* Review Comment Quote */}
                     {comment && (
                       <p className="text-xs text-neutral-600 leading-relaxed italic relative z-10 pl-2 border-l-2 border-gold-400">
-                        "{comment}"
+                        &ldquo;{comment}&rdquo;
                       </p>
                     )}
                   </div>

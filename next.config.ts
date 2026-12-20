@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyServiceSlugs } from "./lib/legacy-slugs";
 
 // Baseline security headers. A Content-Security-Policy is intentionally not set yet:
 // it needs allow-lists for Razorpay checkout, the Google Maps embed and the inline
@@ -11,6 +12,14 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Renamed service URLs: permanent (308) redirects so search engines move rankings over.
+  async redirects() {
+    return Object.entries(legacyServiceSlugs).map(([oldSlug, newSlug]) => ({
+      source: `/services/${oldSlug}`,
+      destination: `/services/${newSlug}`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

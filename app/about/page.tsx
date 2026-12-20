@@ -93,7 +93,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-                  Metro-City Diagnostics specializes in Sonography Centres and a broad range of medical diagnostic and testing services, including both patient-focused diagnostics and specialized lab services for product testing. Conveniently situated near Near Vivekananda Co-Operative, Silchar Medical College Road, the center's accessible location in Meherpur, Silchar enables timely and efficient service, making it an ideal choice for individuals, healthcare providers, and companies requiring specialized diagnostic solutions.
+                  Metro-City Diagnostics specializes in Sonography Centres and a broad range of medical diagnostic and testing services, including both patient-focused diagnostics and specialized lab services for product testing. Conveniently situated near Near Vivekananda Co-Operative, Silchar Medical College Road, the center&rsquo;s accessible location in Meherpur, Silchar enables timely and efficient service, making it an ideal choice for individuals, healthcare providers, and companies requiring specialized diagnostic solutions.
                 </p>
               </div>
 
@@ -146,7 +146,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-                  At Metro-City Diagnostics in Meherpur, Silchar, patients and clients are supported by a team of highly skilled professionals, including licensed doctors, certified lab technicians and specialized staff trained in advanced diagnostic techniques. The team's dedication to accuracy, patient comfort, and care ensures that every diagnostic process—from routine tests to specialized screenings—is conducted with precision and empathy.
+                  At Metro-City Diagnostics in Meherpur, Silchar, patients and clients are supported by a team of highly skilled professionals, including licensed doctors, certified lab technicians and specialized staff trained in advanced diagnostic techniques. The team&rsquo;s dedication to accuracy, patient comfort, and care ensures that every diagnostic process—from routine tests to specialized screenings—is conducted with precision and empathy.
                 </p>
               </div>
 
