@@ -141,12 +141,15 @@
   * Package slugs renamed: `mm673/674/675` → `mm-b2b-silver/gold/platinum-health-package`. Map lives in `lib/legacy-slugs.ts` (dependency-free); `next.config.ts` issues permanent 308 redirects from the old URLs; `BookingForm` resolves old `?test=` slugs via `resolveServiceSlug`.
   * Escaped quotes/apostrophes flagged by `react/no-unescaped-entities` on the homepage and About page.
   * Remaining lint errors are pre-existing `any` types and a setState-in-effect in the payment API routes and `BookingForm`; left for a separate change.
+* GEO fixes, batch 6 (2026-12-20), user delegated the copy decisions:
+  * `BookingForm`: replaced "Secure, HIPAA-compliant patient diagnostics handling" (HIPAA is US law) with "Your details are used only to confirm your booking. Online payments are processed securely by Razorpay."
+  * `app/about/page.tsx`: rewrote the overview, location, history, services and summary copy using only facts already on the site. Removed the "product testing" claims, the "leader in the Sonography Centres sector" claim, and the RCT / sinusitis / fistula "testing" line (specialist OPDs are now described accurately). Test, package and consultant counts are computed from content. Kept "Established 01-2025" and the "Our Certifications" sidebar unchanged (accreditation wording kept at the user's request).
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.
 
 ## Open Questions
-* GEO audit facts still needed from the clinic: Google review count (rating confirmed as 4.9+); NABL status (FAQ hidden until confirmed); whether the About-page services (RCT, sinusitis, fistula treatment, "product testing") are really offered; the lab director's name and registration number.
+* GEO audit facts still needed from the clinic: Google review count (rating confirmed as 4.9+); NABL status (FAQ hidden until confirmed); the lab director's name and registration number; whether to reword the vague "Our Certifications" sidebar on the About page.
 
 ## Architecture Decisions
 * **Tailwind v4 Setup:** Adopted Tailwind v4 CSS configuration via the `@theme` directive inside `app/globals.css` rather than a standard root `tailwind.config.ts`.

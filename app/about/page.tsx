@@ -14,19 +14,26 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SITE, buildMetadata, jsonLdProps, organizationJsonLd } from '@/lib/seo';
+import { services, packages } from '@/lib/content';
+import doctorsData from '@/lib/doctors.json';
 
 export const metadata: Metadata = buildMetadata({
   title: 'About Metro-City Diagnostics — Meherpur, Silchar',
   description:
-    'Learn about Metro-City Diagnostics in Meherpur, Silchar. Established in 01-2025, offering comprehensive medical diagnostics, lab testing, and sonography services.',
+    'Metro-City Diagnostics is a diagnostic centre in Meherpur, Silchar, established in January 2025: pathology tests, X-ray, ultrasound, ECG, EEG, health checkup packages, free home sample collection and specialist doctor OPDs.',
   path: '/about',
   keywords: [
     'Metro-City Diagnostics Silchar',
     'about Metro-City Diagnostics',
     'diagnostic lab Meherpur',
-    'Sonography Centres Silchar'
+    'diagnostic centre Silchar',
   ],
 });
+
+// Counts derived from content so the copy stays accurate as lists change.
+const consultantCount = doctorsData.filter((d) => d.doctor.name.startsWith('Dr.')).length;
+const testCount = services.filter((s) => s.category !== 'package').length;
+const packageCount = packages.length;
 
 export default function AboutPage() {
   const orgSchema = organizationJsonLd;
@@ -78,7 +85,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-                  Located in Meherpur, Silchar, Metro-City Diagnostics is a trusted name in the healthcare and diagnostic field, offering comprehensive medical diagnostics, lab testing, and healthcare services. Established in 01-2025, Metro-City Diagnostics is committed to providing high-quality, reliable healthcare solutions to patients of all ages. Operating from Monday:- 7:30 am - 8:30 pm, Tuesday:- 7:30 am - 8:30 pm, Wednesday:- 7:30 am - 8:30 pm, Thursday:- 7:30 am - 8:30 pm, Friday:- 7:30 am - 8:30 pm, Saturday:- 7:30 am - 8:30 pm, Sunday:- Closed, the center strives to ensure accuracy, comfort, and convenience for all clients and patients alike.
+                  Metro-City Diagnostics is a diagnostic centre and pathology laboratory in Meherpur, Silchar, established in January 2025. It offers {testCount} diagnostic tests, {packageCount} health checkup packages and OPDs with {consultantCount} specialist doctors under one roof, for patients of all ages across Silchar, Cachar and the Barak Valley. The centre is open Monday to Saturday, 7:30 AM to 8:30 PM, and closed on Sunday.
                 </p>
               </div>
 
@@ -93,7 +100,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-                  Metro-City Diagnostics specializes in Sonography Centres and a broad range of medical diagnostic and testing services, including both patient-focused diagnostics and specialized lab services for product testing. Conveniently situated near Near Vivekananda Co-Operative, Silchar Medical College Road, the center&rsquo;s accessible location in Meherpur, Silchar enables timely and efficient service, making it an ideal choice for individuals, healthcare providers, and companies requiring specialized diagnostic solutions.
+                  The centre is near Vivekananda Co-operative on Silchar Medical College Road in Meherpur, Silchar, and is easy to reach by auto-rickshaw or car, with parking in front of the entrance. Patients can walk in, book a slot online, or request free home sample collection anywhere in Silchar city. Reports are sent on WhatsApp and email, or can be collected in person.
                 </p>
               </div>
 
@@ -109,7 +116,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <p className="text-neutral-600 text-sm sm:text-base leading-relaxed mb-6">
-                  Since its founding, Metro-City Diagnostics has been a leader in the Sonography Centres sector, consistently earning the trust of its clients through a commitment to accuracy and patient care. With a {SITE.ratings.display} star rating on {SITE.ratings.source}, the center continues to be a cornerstone for healthcare needs, recognized for its dedication to patient and client satisfaction.
+                  Since opening in January 2025, Metro-City Diagnostics has focused on accurate results, clear reports and a comfortable experience for every patient. Patients rate the centre {SITE.ratings.display} stars on {SITE.ratings.source}, often mentioning accurate testing, detailed reports, clean rooms and friendly staff.
                 </p>
 
                 {/* Trust and Reviews Stats Display */}
@@ -161,11 +168,15 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <div className="text-neutral-600 text-sm sm:text-base leading-relaxed space-y-4">
+                  <ul className="list-disc pl-5 space-y-2">
+                    <li><strong className="font-semibold text-navy-950">Pathology:</strong> blood, urine, stool and sputum tests, including CBC, blood sugar, lipid profile, liver, kidney and thyroid function.</li>
+                    <li><strong className="font-semibold text-navy-950">Imaging and cardiac:</strong> X-ray, ultrasound, echocardiography, ECG and Doppler studies.</li>
+                    <li><strong className="font-semibold text-navy-950">Neurology and hearing:</strong> EEG, NCV, EMG and BERA.</li>
+                    <li><strong className="font-semibold text-navy-950">Health checkup packages:</strong> MM B2B Silver, Gold and Platinum, TruHealth packages, and TruHealth Champ packages for children.</li>
+                    <li><strong className="font-semibold text-navy-950">Specialist OPDs:</strong> {consultantCount} visiting consultants in neurosurgery, urology, pulmonology, cardiology, medicine, gynaecology, ENT, paediatrics, ophthalmology, psychiatry, orthopaedics, general and laparoscopic surgery, and oral and maxillofacial surgery, plus a monthly IVF and infertility OPD.</li>
+                  </ul>
                   <p>
-                    Metro-City Diagnostics offers a comprehensive range of medical and diagnostic services designed to meet diverse healthcare needs. For patient diagnostics, they provide specialized testing such as RCT (Root Canal), Sinusitis, Fistula Treatment, and advanced imaging solutions. They also offer a variety of preventive health packages tailored for all age groups, as well as wellness assessments to support proactive health management.
-                  </p>
-                  <p>
-                    Additionally, Metro-City Diagnostics provides high-standard diagnostic lab services for product testing, catering to industries that require quality control and compliance checks.
+                    See the full list with prices on the <Link href="/services" id="about-services-link" className="font-semibold text-navy-900 underline underline-offset-2 hover:text-gold-700">services page</Link> and OPD timings on the <Link href="/doctors" id="about-doctors-link" className="font-semibold text-navy-900 underline underline-offset-2 hover:text-gold-700">doctors page</Link>.
                   </p>
                 </div>
               </div>
@@ -182,7 +193,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <p className="text-neutral-300 text-sm sm:text-base leading-relaxed relative z-10 mb-8">
-                  Metro-City Diagnostics in Meherpur, Silchar is dedicated to delivering reliable and high-quality diagnostic and lab testing services. With a team of experienced professionals, a wide range of diagnostic options, and a reputation for precision, Metro-City Diagnostics ensures that every patient and client receives the care, accuracy, and efficiency they deserve. For healthcare and diagnostic solutions in Silchar, Metro-City Diagnostics remains a trusted provider, committed to excellence in every aspect of patient and client care.
+                  Metro-City Diagnostics brings lab tests, imaging, health checkups and specialist consultations together at one centre in Meherpur, Silchar. You can book and pay online, get samples collected at home for free within Silchar, and receive reports on WhatsApp and email.
                 </p>
                 <div className="flex flex-wrap gap-4 relative z-10">
                   <Button
@@ -265,9 +276,10 @@ export default function AboutPage() {
                 <ul className="space-y-4">
                   {[
                     `${SITE.ratings.display} Star Rated on ${SITE.ratings.source}`,
-                    'Accurate Sonography Screening',
-                    'Reliable Product Testing Diagnostics',
-                    'Expert Licensed Pathologist Audits'
+                    'Free home sample collection in Silchar',
+                    `${consultantCount} specialist doctors`,
+                    'Online booking and payment',
+                    'Reports on WhatsApp and email'
                   ].map((item, i) => (
                     <li key={i} className="flex gap-2.5 text-xs text-neutral-200">
                       <CheckCircle2 className="h-4.5 w-4.5 text-gold-500 flex-shrink-0" />

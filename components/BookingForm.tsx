@@ -1357,7 +1357,7 @@ ${activeOrderId && activePaymentId ? `- Payment Status: PAID (Online)\n- Razorpa
             <div className="pt-6 border-t border-neutral-100 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-xs text-neutral-500">
                 <ShieldCheck className="h-4.5 w-4.5 text-green-500 flex-shrink-0" />
-                <span>Secure, HIPAA-compliant patient diagnostics handling.</span>
+                <span>Your details are used only to confirm your booking. Online payments are processed securely by Razorpay.</span>
               </div>
               <Button
                 type="submit"
