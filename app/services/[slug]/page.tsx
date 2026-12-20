@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Clock, ShieldCheck, FileText, ArrowLeft, Calendar, HelpCircle, Phone, CheckCircle2 } from 'lucide-react';
+import { Clock, ShieldCheck, ArrowLeft, HelpCircle, Phone, CheckCircle2 } from 'lucide-react';
 import { services } from '@/lib/content';
 import { Button } from '@/components/ui/button';
-import { SITE, jsonLdProps, medicalTestJsonLd } from '@/lib/seo';
+import { SITE, jsonLdProps, medicalTestJsonLd, breadcrumbJsonLd } from '@/lib/seo';
 import type { Metadata } from 'next';
 
 type Props = {
@@ -58,6 +58,15 @@ export default async function ServiceDetailPage({ params }: Props) {
     <div className="bg-[#FAFAFB] py-12 md:py-20 min-h-screen">
       {/* Dynamic Schema Injection */}
       <script {...jsonLdProps(testSchema)} />
+      <script
+        {...jsonLdProps(
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Services', path: '/services' },
+            { name: service.name, path: `/services/${service.slug}` },
+          ]),
+        )}
+      />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Back link & Breadcrumbs */}

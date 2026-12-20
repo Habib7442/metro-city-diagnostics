@@ -455,6 +455,85 @@ export function breadcrumbJsonLd(
   };
 }
 
+/** Minimal doctor shape needed for schema (matches lib/doctors.json). */
+export type DoctorSchemaInput = {
+  id: string;
+  doctor: {
+    name: string;
+    qualification: string[];
+    designation: string;
+    specialization: string;
+    image?: string;
+  };
+  timing: { days: string; time: string };
+};
+
+// Maps our specialization labels to schema.org MedicalSpecialty enumeration members.
+// Specialties with no accurate enum member (e.g. Ophthalmology) get none; their
+// specialization is still published through knowsAbout.
+const MEDICAL_SPECIALTY_MAP: Record<string, string[]> = {
+  Neurosurgery: ['Neurologic', 'Surgical'],
+  Urology: ['Urologic'],
+  Pulmonology: ['Pulmonary'],
+  Cardiology: ['Cardiovascular'],
+  'Internal Medicine Specialist': ['PrimaryCare'],
+  'General Medicine': ['PrimaryCare'],
+  'Medicine & Diabetologist': ['PrimaryCare', 'Endocrine'],
+  'Obstetrics & Gynecology': ['Obstetric', 'Gynecologic'],
+  'ENT Head & Neck Surgeon': ['Otolaryngologic', 'Surgical'],
+  'ENT (Ear, Nose & Throat)': ['Otolaryngologic'],
+  Paediatrics: ['Pediatric'],
+  Psychiatry: ['Psychiatric'],
+  Orthopedics: ['Musculoskeletal'],
+  'General & Laparoscopic Surgery': ['Surgical'],
+  'Superspeciality in Reproductive Medicine': ['Gynecologic'],
+  'Oral & Maxillofacial Surgery': ['Dentistry', 'Surgical'],
+};
+
+/**
+ * ItemList of the consultants on /doctors. Individual doctors are IndividualPhysician;
+ * a visiting clinic (no "Dr." prefix, e.g. the IHR OPD) is a MedicalClinic.
+ * Each item points at its card anchor on /doctors and practices at our organization.
+ */
+export function doctorsJsonLd(doctors: DoctorSchemaInput[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Specialist doctors at ${SITE.name}, Silchar`,
+    numberOfItems: doctors.length,
+    itemListElement: doctors.map((entry, i) => {
+      const isPerson = entry.doctor.name.startsWith('Dr.');
+      const specialties = MEDICAL_SPECIALTY_MAP[entry.doctor.specialization] ?? [];
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': isPerson ? 'IndividualPhysician' : 'MedicalClinic',
+          '@id': `${SITE.url}/doctors#doctor-${entry.id}`,
+          url: `${SITE.url}/doctors#doctor-${entry.id}`,
+          name: entry.doctor.name,
+          description: `${entry.doctor.designation} (${entry.doctor.qualification.join(', ')}). OPD: ${entry.timing.days}, ${entry.timing.time}, at ${SITE.name}, Meherpur, Silchar.`,
+          knowsAbout: entry.doctor.specialization,
+          ...(specialties.length > 0 && {
+            medicalSpecialty: specialties.map((s) => `https://schema.org/${s}`),
+          }),
+          ...(entry.doctor.image && { image: `${SITE.url}${entry.doctor.image}` }),
+          ...(isPerson && { practicesAt: { '@id': `${SITE.url}/#organization` } }),
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: SITE.address.streetAddress,
+            addressLocality: SITE.address.addressLocality,
+            addressRegion: SITE.address.addressRegion,
+            postalCode: SITE.address.postalCode,
+            addressCountry: SITE.address.addressCountry,
+          },
+          telephone: SITE.contact.phone,
+        },
+      };
+    }),
+  };
+}
+
 /** FAQPage helper — pass to the /faq page. */
 export function faqJsonLd(faqs: Array<{ question: string; answer: string }>) {
   return {

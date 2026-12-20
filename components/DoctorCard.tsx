@@ -163,7 +163,10 @@ export default function DoctorCard({ entry, isHorizontal = false }: DoctorCardPr
 
   if (isHorizontal) {
     return (
-      <div className="bg-[#FAFAFB] rounded-lg border border-neutral-200 overflow-hidden shadow-sm flex flex-col md:flex-row hover:shadow-md transition-shadow group/card w-full">
+      <div
+        id={`doctor-${entry.id}`}
+        className="scroll-mt-28 bg-[#FAFAFB] rounded-lg border border-neutral-200 overflow-hidden shadow-sm flex flex-col md:flex-row hover:shadow-md transition-shadow group/card w-full"
+      >
         {/* Main Content Area (Left side on desktop) */}
         <div className="p-6 md:p-8 flex-grow flex flex-col justify-between md:w-2/3">
           <div>
@@ -355,7 +358,10 @@ export default function DoctorCard({ entry, isHorizontal = false }: DoctorCardPr
 
   // Otherwise, render normal vertical layout:
   return (
-    <div className="bg-[#FAFAFB] rounded-lg border border-neutral-200 overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow group/card h-full">
+    <div
+      id={`doctor-${entry.id}`}
+      className="scroll-mt-28 bg-[#FAFAFB] rounded-lg border border-neutral-200 overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow group/card h-full"
+    >
       {/* Upper Body */}
       <div className="p-6 md:p-8 flex-grow flex flex-col">
         {/* Doctor Profile Image / Initials Avatar */}

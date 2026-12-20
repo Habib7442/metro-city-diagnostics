@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 import doctorsData from '@/lib/doctors.json';
 import DoctorsCatalog from '@/components/DoctorsCatalog';
-import { buildMetadata, jsonLdProps, organizationJsonLd } from '@/lib/seo';
+import {
+  buildMetadata,
+  jsonLdProps,
+  organizationJsonLd,
+  doctorsJsonLd,
+  breadcrumbJsonLd,
+} from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Specialist Doctors in Silchar — Book an Appointment',
@@ -27,6 +33,15 @@ export default function DoctorsPage() {
     <div className="bg-[#FAFAFB] py-12 md:py-20 min-h-screen">
       {/* Schema Injection */}
       <script {...jsonLdProps(orgSchema)} />
+      <script {...jsonLdProps(doctorsJsonLd(doctorsData))} />
+      <script
+        {...jsonLdProps(
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Doctors', path: '/doctors' },
+          ]),
+        )}
+      />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Section */}

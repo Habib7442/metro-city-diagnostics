@@ -127,6 +127,10 @@
   * Home sample collection confirmed free within Silchar; FAQ answer updated.
   * Added `components/FaqSection.tsx` (native `<details>`, server-rendered) on the homepage (with `FAQPage` schema) and `/contact` (without, to avoid duplicate markup). `Faq.hidden` / `publishedFaqs` keep the unconfirmed NABL question off the site.
   * Accreditation wording left unchanged at the user's request.
+* GEO fixes, batch 3 (2026-12-20):
+  * `lib/seo.ts`: added `doctorsJsonLd()`, an ItemList of 19 `IndividualPhysician` entries plus the IHR OPD as a `MedicalClinic`, each with `medicalSpecialty` (mapped to schema.org enum values), `knowsAbout`, image, OPD timing and `practicesAt` the organization. Emitted on `/doctors` with a BreadcrumbList.
+  * `components/DoctorCard.tsx`: each card has `id="doctor-{id}"` (anchor target for the schema URLs; `scroll-mt-28` clears the sticky header).
+  * `app/services/[slug]/page.tsx`: added BreadcrumbList schema (Home › Services › test); removed unused icon imports.
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.
