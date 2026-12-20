@@ -128,6 +128,13 @@ export default function DoctorCard({ entry, isHorizontal = false }: DoctorCardPr
 
   const renderButtons = () => (
     <div className="space-y-3 w-full">
+      <Link
+        id={`doctor-view-profile-${entry.id}`}
+        href={`/doctors/${entry.id}`}
+        className="block text-center text-xs font-bold text-navy-900 hover:text-gold-700 underline underline-offset-2"
+      >
+        View full profile
+      </Link>
       {entry.id === 'ihr-opd' ? (
         <Button
           asChild
@@ -193,7 +200,9 @@ export default function DoctorCard({ entry, isHorizontal = false }: DoctorCardPr
               )}
               <div>
                 <h3 className="text-xl font-extrabold text-navy-900 leading-tight group-hover/card:text-gold-700 transition-colors sm:text-2xl font-display">
-                  {entry.doctor.name}
+                  <Link id={`doctor-profile-link-${entry.id}`} href={`/doctors/${entry.id}`} className="hover:underline underline-offset-2">
+                    {entry.doctor.name}
+                  </Link>
                 </h3>
                 <p className="text-xs font-semibold text-gold-700 tracking-wider uppercase mt-1">
                   {entry.doctor.designation}
@@ -318,7 +327,7 @@ export default function DoctorCard({ entry, isHorizontal = false }: DoctorCardPr
               <div className="space-y-3 pt-2">
                 {entry.description.english && (
                   <p className="text-xs text-neutral-500 leading-relaxed italic">
-                    "{entry.description.english}"
+                    &ldquo;{entry.description.english}&rdquo;
                   </p>
                 )}
                 {entry.description.bengali && Array.isArray(entry.description.bengali) && (
@@ -387,7 +396,9 @@ export default function DoctorCard({ entry, isHorizontal = false }: DoctorCardPr
           )}
           <div>
             <h3 className="text-lg font-bold text-navy-900 leading-tight group-hover/card:text-gold-700 transition-colors">
-              {entry.doctor.name}
+              <Link id={`doctor-profile-link-${entry.id}`} href={`/doctors/${entry.id}`} className="hover:underline underline-offset-2">
+                {entry.doctor.name}
+              </Link>
             </h3>
             <p className="text-xs font-semibold text-gold-700 tracking-wider uppercase mt-1">
               {entry.doctor.designation}
@@ -520,7 +531,7 @@ export default function DoctorCard({ entry, isHorizontal = false }: DoctorCardPr
             <div className="space-y-3 pt-2">
               {entry.description.english && (
                 <p className="text-xs text-neutral-500 leading-relaxed italic text-center">
-                  "{entry.description.english}"
+                  &ldquo;{entry.description.english}&rdquo;
                 </p>
               )}
               {entry.description.bengali && Array.isArray(entry.description.bengali) && (

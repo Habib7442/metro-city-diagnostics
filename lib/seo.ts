@@ -477,7 +477,7 @@ export type DoctorSchemaInput = {
 // Maps our specialization labels to schema.org MedicalSpecialty enumeration members.
 // Specialties with no accurate enum member (e.g. Ophthalmology) get none; their
 // specialization is still published through knowsAbout.
-const MEDICAL_SPECIALTY_MAP: Record<string, string[]> = {
+export const MEDICAL_SPECIALTY_MAP: Record<string, string[]> = {
   Neurosurgery: ['Neurologic', 'Surgical'],
   Urology: ['Urologic'],
   Pulmonology: ['Pulmonary'],
@@ -496,48 +496,61 @@ const MEDICAL_SPECIALTY_MAP: Record<string, string[]> = {
   'Oral & Maxillofacial Surgery': ['Dentistry', 'Surgical'],
 };
 
+/** Canonical profile URL and schema @id for a consultant. */
+export const doctorUrl = (id: string) => `${SITE.url}/doctors/${id}`;
+export const doctorSchemaId = (id: string) => `${doctorUrl(id)}#physician`;
+
 /**
- * ItemList of the consultants on /doctors. Individual doctors are IndividualPhysician;
- * a visiting clinic (no "Dr." prefix, e.g. the IHR OPD) is a MedicalClinic.
- * Each item points at its card anchor on /doctors and practices at our organization.
+ * One consultant as schema.org. Individual doctors are IndividualPhysician; a
+ * visiting clinic (no "Dr." prefix, e.g. the IHR OPD) is a MedicalClinic.
+ * The @id is shared by the /doctors list and the profile page so search
+ * engines merge them into one entity.
  */
+function doctorNode(entry: DoctorSchemaInput) {
+  const isPerson = entry.doctor.name.startsWith('Dr.');
+  const specialties = MEDICAL_SPECIALTY_MAP[entry.doctor.specialization] ?? [];
+  return {
+    '@type': isPerson ? 'IndividualPhysician' : 'MedicalClinic',
+    '@id': doctorSchemaId(entry.id),
+    url: doctorUrl(entry.id),
+    name: entry.doctor.name,
+    description: `${entry.doctor.designation} (${entry.doctor.qualification.join(', ')}). OPD: ${entry.timing.days}, ${entry.timing.time}, at ${SITE.name}, Meherpur, Silchar.`,
+    knowsAbout: entry.doctor.specialization,
+    ...(specialties.length > 0 && {
+      medicalSpecialty: specialties.map((s) => `https://schema.org/${s}`),
+    }),
+    ...(entry.doctor.image && { image: `${SITE.url}${entry.doctor.image}` }),
+    ...(isPerson && { practicesAt: { '@id': `${SITE.url}/#organization` } }),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address.streetAddress,
+      addressLocality: SITE.address.addressLocality,
+      addressRegion: SITE.address.addressRegion,
+      postalCode: SITE.address.postalCode,
+      addressCountry: SITE.address.addressCountry,
+    },
+    telephone: SITE.contact.phone,
+  };
+}
+
+/** ItemList of the consultants on /doctors; each item links to its profile page. */
 export function doctorsJsonLd(doctors: DoctorSchemaInput[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `Specialist doctors at ${SITE.name}, Silchar`,
     numberOfItems: doctors.length,
-    itemListElement: doctors.map((entry, i) => {
-      const isPerson = entry.doctor.name.startsWith('Dr.');
-      const specialties = MEDICAL_SPECIALTY_MAP[entry.doctor.specialization] ?? [];
-      return {
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': isPerson ? 'IndividualPhysician' : 'MedicalClinic',
-          '@id': `${SITE.url}/doctors#doctor-${entry.id}`,
-          url: `${SITE.url}/doctors#doctor-${entry.id}`,
-          name: entry.doctor.name,
-          description: `${entry.doctor.designation} (${entry.doctor.qualification.join(', ')}). OPD: ${entry.timing.days}, ${entry.timing.time}, at ${SITE.name}, Meherpur, Silchar.`,
-          knowsAbout: entry.doctor.specialization,
-          ...(specialties.length > 0 && {
-            medicalSpecialty: specialties.map((s) => `https://schema.org/${s}`),
-          }),
-          ...(entry.doctor.image && { image: `${SITE.url}${entry.doctor.image}` }),
-          ...(isPerson && { practicesAt: { '@id': `${SITE.url}/#organization` } }),
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: SITE.address.streetAddress,
-            addressLocality: SITE.address.addressLocality,
-            addressRegion: SITE.address.addressRegion,
-            postalCode: SITE.address.postalCode,
-            addressCountry: SITE.address.addressCountry,
-          },
-          telephone: SITE.contact.phone,
-        },
-      };
-    }),
+    itemListElement: doctors.map((entry, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: doctorNode(entry),
+    })),
   };
+}
+
+/** A single consultant, for the /doctors/[id] profile page. */
+export function doctorJsonLd(entry: DoctorSchemaInput) {
+  return { '@context': 'https://schema.org', ...doctorNode(entry) };
 }
 
 /** FAQPage helper — pass to the /faq page. */

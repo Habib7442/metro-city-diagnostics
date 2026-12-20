@@ -149,6 +149,13 @@
   * Homepage title/description shortened via `HOME_TITLE` / `HOME_DESCRIPTION` in `lib/seo.ts` (48 / 148 chars). `SITE.description` is still used in schema.
   * Service pages: `getServiceMetaDescription()` in `lib/service-answers.ts` builds a price-first description from whole sentences, capped at 160 chars (was the 40-character one-liner).
   * Removed the doubled brand name from the About, Privacy and Terms titles (the layout template already appends it); About description trimmed to 158 chars; /doctors description trimmed from 250 to 146 chars.
+* Doctor profile pages (2026-12-20):
+  * New route `app/doctors/[slug]/page.tsx`, one static page per entry in `lib/doctors.json` (20, slug = `id`, `dynamicParams = false`). Answer-first summary, qualifications, affiliation, highlights, OPD timing, fee, booking/WhatsApp/call, related specialists, and a 4-question FAQ with `FAQPage` schema.
+  * `lib/doctors.ts` builds all profile text (intro, meta description ≤160 chars, FAQs, related doctors) only from the JSON record.
+  * `lib/seo.ts`: `doctorNode()` shared by `doctorsJsonLd()` (the /doctors ItemList) and the new `doctorJsonLd()`; each doctor's `url` is now `/doctors/{id}` and `@id` is `/doctors/{id}#physician`. `MEDICAL_SPECIALTY_MAP` exported.
+  * `DoctorCard`: doctor name links to the profile and a "View full profile" link sits above the booking buttons; escaped the quote characters around the IHR tagline.
+  * Sitemap now lists the 20 profiles (67 URLs); `public/llms.txt` lists each doctor with designation and OPD timing.
+  * Data fix: Dr. Rohan Nath's designation "Consultation Urologist" → "Consultant Urologist".
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.

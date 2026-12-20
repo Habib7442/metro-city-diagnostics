@@ -10,6 +10,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/seo';
 import { services } from '@/lib/content';
+import { doctors, doctorPath } from '@/lib/doctors';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -30,5 +31,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...serviceRoutes];
+  const doctorRoutes: MetadataRoute.Sitemap = doctors.map((d) => ({
+    url: `${SITE.url}${doctorPath(d.id)}`,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...doctorRoutes];
 }
