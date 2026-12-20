@@ -131,6 +131,12 @@
   * `lib/seo.ts`: added `doctorsJsonLd()`, an ItemList of 19 `IndividualPhysician` entries plus the IHR OPD as a `MedicalClinic`, each with `medicalSpecialty` (mapped to schema.org enum values), `knowsAbout`, image, OPD timing and `practicesAt` the organization. Emitted on `/doctors` with a BreadcrumbList.
   * `components/DoctorCard.tsx`: each card has `id="doctor-{id}"` (anchor target for the schema URLs; `scroll-mt-28` clears the sticky header).
   * `app/services/[slug]/page.tsx`: added BreadcrumbList schema (Home › Services › test); removed unused icon imports.
+* GEO fixes, batch 4 (2026-12-20), answer-first content on service pages:
+  * `lib/content.ts`: fixed `preparationMapping` keys that no longer matched renamed tests in `labtests.json` (CBC + ESR, Liver Function Test with GGT, Kidney Function Test with Electrolytes, Stool RE Test). The LFT page had been showing "No specific preparation required" instead of the 8-hour fast.
+  * Added `lib/service-answers.ts`: builds an answer-first intro and 4 FAQs per service purely from its price, preparation, sample type and turnaround (no new medical claims). Home-collection answers only for blood, urine and package categories.
+  * All 38 `/services/[slug]` pages show the intro under the H1 and a per-test FAQ with `FAQPage` schema. `FaqSection` now accepts `faqs` and `title` props.
+  * Added `formatINR()` to `lib/utils.ts` (used by the homepage and service answers).
+  * Note: `featuredServicesList` and `slugOverrides` in `lib/content.ts` still use the old names for CBC, LFT and KFT, so those 3 tests are not featured on the homepage. Left unchanged pending a decision (it would add 3 homepage cards).
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.

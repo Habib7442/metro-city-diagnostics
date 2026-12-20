@@ -14,15 +14,24 @@ type Props = {
   idPrefix: string;
   /** Emit FAQPage schema. Only one page should emit it for the same questions. */
   withSchema?: boolean;
+  /** Questions to show. Defaults to the site-wide published FAQs. */
+  faqs?: Array<{ question: string; answer: string }>;
+  /** Section heading. */
+  title?: string;
 };
 
-export default function FaqSection({ idPrefix, withSchema = false }: Props) {
+export default function FaqSection({
+  idPrefix,
+  withSchema = false,
+  faqs = publishedFaqs,
+  title = 'Frequently Asked Questions',
+}: Props) {
   return (
     <section
       aria-labelledby={`${idPrefix}-faq-heading`}
       className="py-20 lg:py-28 bg-neutral-50 border-t border-neutral-100"
     >
-      {withSchema && <script {...jsonLdProps(faqJsonLd(publishedFaqs))} />}
+      {withSchema && <script {...jsonLdProps(faqJsonLd(faqs))} />}
       <div className="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <span className="text-xs uppercase tracking-widest font-bold text-gold-700">
@@ -32,12 +41,12 @@ export default function FaqSection({ idPrefix, withSchema = false }: Props) {
             id={`${idPrefix}-faq-heading`}
             className="text-3xl font-bold font-display text-navy-900 sm:text-4xl mt-2"
           >
-            Frequently Asked Questions
+            {title}
           </h2>
         </div>
 
         <div className="space-y-3">
-          {publishedFaqs.map((faq, idx) => (
+          {faqs.map((faq, idx) => (
             <details
               key={faq.question}
               className="group rounded-lg border border-neutral-200 bg-white shadow-sm open:shadow-md transition-shadow"

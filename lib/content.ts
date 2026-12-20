@@ -85,6 +85,11 @@ const preparationMapping: Record<string, string[]> = {
   'Occult Blood Stool Test': ['Collect in a sterile container'],
   'Stool Culture Test': ['Collect in a sterile container'],
   'Parasite Stool Test': ['Collect in a sterile container'],
+  'Stool RE Test': ['Collect in a sterile, dry container', 'Avoid contamination with urine or water'],
+  // Keys must match the test names in labtests.json exactly.
+  'Complete Blood Count with ESR (CBC + ESR)': ['No fasting required', 'Stay hydrated before sample collection'],
+  'Liver Function Test with GGT': ['8-hour fast recommended', 'Avoid alcohol for 24 hours'],
+  'Kidney Function Test with Electrolytes': ['No fasting required'],
   'Complete Blood Count (CBC)': ['No fasting required', 'Stay hydrated before sample collection'],
   'Blood Sugar Test': ['8-hour fasting required'],
   'Lipid Profile Test': ['12-hour overnight fast required', 'Water is allowed', 'Avoid alcohol for 24 hours'],

@@ -22,7 +22,7 @@ import { featuredServices, reviews, packages } from '@/lib/content';
 import { SITE } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 import doctorsData from '@/lib/doctors.json';
-import { cn } from '@/lib/utils';
+import { cn, formatINR } from '@/lib/utils';
 import FaqSection from '@/components/FaqSection';
 
 // Helper to format ISO dates in a timezone-independent way to prevent hydration mismatch
@@ -85,8 +85,6 @@ const getAvatarGradient = (name: string) => {
 const startingB2BPackage = packages
   .filter((p) => p.name.startsWith('MM B2B'))
   .reduce((min, p) => (p.price < min.price ? p : min));
-
-const formatINR = (n: number) => n.toLocaleString('en-IN');
 
 const GALLERY_THUMBNAILS = [
   '/assets/gallery/1.webp',

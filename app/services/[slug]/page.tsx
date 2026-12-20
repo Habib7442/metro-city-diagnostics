@@ -4,6 +4,8 @@ import { Clock, ShieldCheck, ArrowLeft, HelpCircle, Phone, CheckCircle2 } from '
 import { services } from '@/lib/content';
 import { Button } from '@/components/ui/button';
 import { SITE, jsonLdProps, medicalTestJsonLd, breadcrumbJsonLd } from '@/lib/seo';
+import { getServiceIntro, getServiceFaqs } from '@/lib/service-answers';
+import FaqSection from '@/components/FaqSection';
 import type { Metadata } from 'next';
 
 type Props = {
@@ -44,6 +46,9 @@ export default async function ServiceDetailPage({ params }: Props) {
   const relatedServices = services.filter((s) =>
     service.relatedSlugs?.includes(s.slug)
   );
+
+  const intro = getServiceIntro(service);
+  const serviceFaqs = getServiceFaqs(service);
 
   // Construct JSON-LD Schema
   const testSchema = medicalTestJsonLd({
@@ -90,9 +95,18 @@ export default async function ServiceDetailPage({ params }: Props) {
               <h1 className="text-3xl font-bold font-display text-navy-900 leading-tight sm:text-4xl">
                 {service.name}
               </h1>
-              <p className="text-neutral-600 mt-6 text-sm sm:text-base leading-relaxed">
-                {service.longDescription || service.shortDescription}
+              {/* Answer-first summary built from the page's own price/prep/turnaround data */}
+              <p
+                id="service-summary"
+                className="text-neutral-800 mt-6 text-base sm:text-lg leading-relaxed"
+              >
+                {intro}
               </p>
+              {service.longDescription && service.longDescription !== service.shortDescription && (
+                <p className="text-neutral-600 mt-4 text-sm sm:text-base leading-relaxed">
+                  {service.longDescription}
+                </p>
+              )}
             </div>
 
             {/* Preparation Guidelines */}
@@ -223,6 +237,16 @@ export default async function ServiceDetailPage({ params }: Props) {
             )}
           </div>
         </div>
+      </div>
+
+      {/* Per-test FAQ with FAQPage schema (questions are unique to this test) */}
+      <div className="mt-16 md:mt-20">
+        <FaqSection
+          idPrefix="service"
+          withSchema
+          faqs={serviceFaqs}
+          title={`${service.name}: Common Questions`}
+        />
       </div>
     </div>
   );
