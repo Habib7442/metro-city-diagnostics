@@ -156,11 +156,19 @@
   * `DoctorCard`: doctor name links to the profile and a "View full profile" link sits above the booking buttons; escaped the quote characters around the IHR tagline.
   * Sitemap now lists the 20 profiles (67 URLs); `public/llms.txt` lists each doctor with designation and OPD timing.
   * Data fix: Dr. Rohan Nath's designation "Consultation Urologist" → "Consultant Urologist".
+* GEO fixes, batch 8 (2026-12-20), code items from the re-audit:
+  * Fonts self-hosted with `next/font/local` (`app/fonts`, Fontsource variable Latin builds, OFL licences alongside) after a Vercel build failed fetching Google Fonts.
+  * Schema: removed `organizationJsonLd` (a second `Organization` node with the same `@id` on 7 pages); its `contactPoint` is merged into `medicalBusinessJsonLd`, which the layout emits once per page. `medicalSpecialty` now uses schema.org enumeration URLs.
+  * Added `clinicVideoJsonLd` (VideoObject, homepage; uploadDate = date the video was added to the repo) and `imageGalleryJsonLd` (/gallery). Gallery captions live in `lib/gallery.ts` and replace the "Gallery Image N" alt text.
+  * Removed the placeholder Twitter handle and the duplicate favicon entry in `metadata.icons`.
+  * Page weight re-measured at 24–25 KB compressed; no refactor needed.
+  * `GEO-AUDIT-REPORT.md` updated: R2, R4–R6, R11–R15 fixed; new R17 (gallery copy vs photos).
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.
 
 ## Open Questions
+* `/gallery` copy promises labs and imaging suites but the 4 photos are waiting/reception areas: add lab photos or reword?
 * GEO audit facts still needed from the clinic: Google review count (rating confirmed as 4.9+); NABL status (FAQ hidden until confirmed); the lab director's name and registration number; whether to reword the vague "Our Certifications" sidebar on the About page.
 
 ## Architecture Decisions

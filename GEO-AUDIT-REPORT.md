@@ -53,6 +53,22 @@ Six batches of fixes went live on 20 December 2026. Google can now render the si
 | — | **Data bug found during the fixes:** 4 tests had lost their preparation notes, so the Liver Function Test said "no preparation" | Preparation table matched to the current test names | LFT shows "8-hour fast recommended" |
 | — | CBC, LFT and KFT had dropped off the homepage | Restored (18 featured cards) | Live |
 
+### Fixed after the re-audit (20 December 2026)
+
+| # | Issue | Fix | Commit |
+|---|---|---|---|
+| R2 | Not verified in Bing | Owner imported the site from Google Search Console into Bing Webmaster Tools and submitted the sitemap | — |
+| R4 | Service meta descriptions 43–45 characters | Price-first description built from the page data, 122–160 characters | `68c9dc9` |
+| R5 | Homepage title 90 and description 293 characters | "Metro-City Diagnostics — Diagnostic Centre in Silchar" (53) and a 148-character description | `68c9dc9` |
+| R6 | Brand name doubled in About, Privacy and Terms titles | Removed; `/doctors` description also cut from 250 to 146 characters | `68c9dc9`, `b367a69` |
+| — | One shared doctors page | **A profile page for each of the 20 consultants** (`/doctors/{id}`): answer-first summary, OPD timing, fee, booking, related specialists, 4 FAQs, `IndividualPhysician`/`MedicalClinic`, `FAQPage` and `BreadcrumbList`. Sitemap is now 67 URLs; `llms.txt` lists each doctor | `f2ed970` |
+| R11 | Second, conflicting `Organization` block with the same `@id` on 7 pages | Removed; its contact details merged into the one `MedicalBusiness` entity. Invalid `medicalSpecialty` values replaced with schema.org members (Pathology, LaboratoryScience, Radiography, Cardiovascular) | this batch |
+| R12 | "Heavy pages" | Re-measured: 24–25 KB transferred after compression; the size is repeated icon markup, which compresses well. No change needed | — |
+| R13 | Two favicon links | Duplicate removed from `metadata.icons` | this batch |
+| R14 | Placeholder Twitter handle | Removed | this batch |
+| R15 | No media schema | `VideoObject` for the clinic tour on the homepage; `ImageGallery` on `/gallery`, with real captions replacing "Gallery Image 1–4" alt text | this batch |
+| — | A deploy failed when Google Fonts didn't respond during the build | Fonts are now stored in the project (`app/fonts`, SIL OFL 1.1) | this batch |
+
 ---
 
 ## Remaining Issues
@@ -63,27 +79,11 @@ Six batches of fixes went live on 20 December 2026. Google can now render the si
 The only third-party listing found was [Eka Care](https://www.eka.care/doctor/alok-1745334955), and its hours are wrong. The clinic wasn't found on Practo, Justdial, Bajaj Finserv Health, Facebook, YouTube or Reddit. Competitors that show up in "best diagnostic centre in Silchar" searches: [Redcliffe Labs](https://redcliffelabs.com/silchar), [Metropolis](https://www.metropolisindia.com/labs/assam/silchar), [Medinova (Meherpur)](https://www.bajajfinservhealth.in/hospitals/cachar/medinova-diagnostic-services-birbal-bazar).
 → Create matching listings with the same address, phone and hours; correct Eka Care; set up Facebook and YouTube (upload the clinic tour video); add them to `SITE.social` so they appear in `sameAs`.
 
-**R2. Search engines not verified**
-The Google and Bing verification tokens in `defaultMetadata.verification` are empty strings. Bing feeds ChatGPT search and Copilot.
-→ Verify in Bing Webmaster Tools and submit `https://www.metrocitydiagnostics.com/sitemap.xml` there and in Google Search Console.
-
 **R3. No named medical authority**
 No pathologist or lab director is named anywhere. This is the strongest trust signal missing for health content.
 → Add a "Lab Director" card with name, MD qualification and registration number, plus `Physician` schema.
 
 ### Medium priority
-
-**R4. Service page meta descriptions are too short (new finding)**
-They use the one-line test description, for example "Measures cholesterol and triglyceride levels." (45 characters on `/services/lipid-profile`, 43 on `/services/x-ray`). Search results and AI previews show almost nothing useful.
-→ Generate the description from the answer-first intro (price, preparation, report time), cut to about 155 characters. This is a small code change.
-
-**R5. Homepage meta description and title are too long (new finding)**
-The description is 293 characters (Google shows about 155) and the title is 90 characters.
-→ Shorten both. For example, title: "Metro-City Diagnostics — Diagnostic Centre in Silchar"; description: lead with tests, free home collection and hours.
-
-**R6. Brand name repeated in some titles (new finding)**
-`/about`, `/privacy` and `/terms` end with "— Metro-City Diagnostics | Metro-City Diagnostics", because the page title already includes the name and the site template adds it again.
-→ Remove the name from those three page titles.
 
 **R7. Accreditation and certifications not confirmed**
 The NABL FAQ is hidden until confirmed. The About sidebar "Our Certifications" text ("…specialized Sonography Centres compliance…") is vague, and the homepage says "EQAS Standard Certified" with no proof. These were kept at the owner's request.
@@ -97,17 +97,16 @@ The cards say "Verified Review" but don't link to Google, and one review is cut 
 The progress tracker notes that 16 avatars were generated, and the logo has C2PA "trainedAlgorithmicMedia" metadata.
 → Replace them with real photos as you get them.
 
+**R17. Gallery text doesn't match the photos (new finding)**
+`/gallery` is titled "Facility Wings & Imaging Suites" and promises pathology labs, radiography and sonography suites, but all four photos show the reception and waiting areas.
+→ Add photos of the lab and imaging rooms, or reword the page to describe what is shown.
+
 **R10. No Content-Security-Policy**
 This was held back on purpose: it needs allow-lists for Razorpay, the Google Maps embed and the inline JSON-LD scripts.
 → Add it in report-only mode first, then enforce it after a test payment.
 
 ### Low priority
 
-- **R11. Organization schema repeated and duplicated:** the full `MedicalBusiness` block (with 9 `MedicalTest` entries) renders on every page, and some pages add a second `Organization` block with the same `@id`. Keep the full block on the homepage and put a slim reference on other pages.
-- **R12. Heavy pages:** HTML is 273 KB on the homepage and 291 KB on `/doctors`, because the homepage is a client component and the full data is embedded. Converting `app/page.tsx` to a server component would improve LCP.
-- **R13. Two favicon links:** `app/favicon.ico` is added automatically and `metadata.icons` adds it again. Remove the entry from `metadata.icons`.
-- **R14. Placeholder Twitter handle:** `twitterHandle: '@metrocitydiag'` is marked as a placeholder. Remove it unless the account exists.
-- **R15. Missing schema for media:** no `VideoObject` for the clinic tour and no `ImageGallery` on `/gallery`.
 - **R16. Lint errors in payment code:** `npm run lint` fails on older `any` types in the three API routes and `BookingForm`, plus a setState-in-effect warning. The build isn't affected. Fix separately and test a real booking afterwards.
 
 ---
@@ -134,48 +133,48 @@ See R1. This is now the main thing holding the score down.
 | AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, OAI-SearchBot, Bingbot) | ✅ All return 200 |
 | robots.txt | ✅ Fixed |
 | llms.txt | ✅ |
-| Sitemap (47 URLs) | ✅ 0 non-200 |
+| Sitemap (67 URLs, including 20 doctor profiles) | ✅ 0 non-200 |
 | HTTPS, HSTS, www canonical, redirects | ✅ |
 | Security headers | ⚠️ 4 of 5 (no CSP) |
-| Meta description lengths | ⚠️ Too short on service pages, too long on the homepage (R4, R5) |
-| Page weight | ⚠️ 273–291 KB on two pages |
+| Meta description lengths | ✅ Fixed (R4, R5) |
+| Page weight | ✅ 24–25 KB compressed on the largest pages |
 
 ### Schema & Structured Data (78/100, was 50)
 - **Live:** `MedicalBusiness` (accurate geo, `hasMap`, `foundingDate`, opening hours), `WebSite`, `FAQPage` (homepage and 38 service pages), `IndividualPhysician` ×19 and `MedicalClinic` in an `ItemList`, `BreadcrumbList`, and `MedicalTest` with `Offer` prices.
-- **Remaining:** the repeated and duplicate organization nodes (R11), `VideoObject` and `ImageGallery` (R15), and a `sameAs` list that only has Google links.
+- **Added since:** one profile page per doctor with its own `IndividualPhysician` entity, `VideoObject`, `ImageGallery`; the duplicate organization block is gone (R11, R15).
+- **Remaining:** a `sameAs` list that only has Google links (add Facebook, YouTube and directory listings once they exist).
 
 ### Platform Optimization (30/100, was 22)
 | Platform | Readiness | Main gap |
 |---|---|---|
 | Google AI Overviews | Good | Needs third-party confirmation of the business |
 | Gemini | Fair | Depends on the Google Business Profile being complete and consistent |
-| ChatGPT search | Poor | Not verified in Bing; few mentions on other sites |
-| Bing Copilot | Poor | Not verified in Bing; no IndexNow |
+| ChatGPT search | Fair | Now verified in Bing; few mentions on other sites |
+| Bing Copilot | Fair | Now verified in Bing; no IndexNow |
 | Perplexity | Poor | Relies on directory and review sites, where you're barely listed |
 
 ---
 
 ## Next Actions
 
-### This week (owner)
-1. Submit the sitemap in Google Search Console and Bing Webmaster Tools, and verify the site in Bing.
-2. Correct the Eka Care listing (hours: Mon–Sat 7:30 AM–8:30 PM, Sunday closed).
-3. Create Practo, Justdial and Bajaj Finserv Health listings with identical details.
-
-### This week (code; can be done without new information)
-4. Better service page meta descriptions (R4).
-5. Shorter homepage title and description; remove the doubled brand name from titles (R5, R6).
-6. Remove the duplicate favicon entry and the placeholder Twitter handle (R13, R14).
-7. Add `VideoObject` and `ImageGallery` schema (R15).
+### Owner, next
+1. ~~Submit the sitemap and verify in Bing~~ (done).
+2. Check the Google Business Profile: name, address, phone, hours and website; add real photos; keep asking for reviews.
+3. Correct the Eka Care listing (hours: Mon–Sat 7:30 AM–8:30 PM, Sunday closed).
+4. Create Practo, Justdial and Bajaj Finserv Health listings with identical details.
+5. Create Facebook and YouTube pages (upload the clinic tour) and send the links so they can be added to `sameAs`.
 
 ### Needs clinic information
-8. Lab director card and schema (R3); confirmed accreditation (R7); real doctor photos (R9); Google review count.
+6. Lab director card and schema (R3); confirmed accreditation (R7); real doctor photos (R9); each doctor's experience and conditions treated; Google review count.
 
-**Expected score after the owner actions and code items 4–7:** about 60–65 (Fair). Brand authority will keep building over the next 2–3 months as listings and reviews accumulate.
+### Code, still open
+7. Content-Security-Policy in report-only mode (R10); payment code lint (R16); link the homepage reviews to Google (R8).
+
+**Expected score:** about 58–60 now that the code items are done and Bing is verified; 65+ once the listings and clinic information are in place. Brand authority builds over 2–3 months as listings and reviews accumulate.
 
 ---
 
-## Appendix A: Pages Analyzed (Re-audit)
+## Appendix A: Pages Analyzed (Re-audit snapshot, before the follow-up fixes above)
 
 | URL | Title | HTML | Words | Schema highlights | Open issues |
 |---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Phone, Mail, MapPin, Clock, Compass, ExternalLink } from 'lucide-react';
-import { SITE, buildMetadata, pageSeo, jsonLdProps, organizationJsonLd } from '@/lib/seo';
+import { SITE, buildMetadata, pageSeo } from '@/lib/seo';
 import ContactForm from '@/components/ContactForm';
 import FaqSection from '@/components/FaqSection';
 
@@ -13,12 +13,9 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function ContactPage() {
-  const orgSchema = organizationJsonLd;
 
   return (
     <div className="bg-[#FAFAFB] py-12 md:py-20 min-h-screen">
-      {/* Schema Injection */}
-      <script {...jsonLdProps(orgSchema)} />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Section */}

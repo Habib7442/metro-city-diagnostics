@@ -39,7 +39,6 @@ export const SITE = {
   language: 'en-IN',
   defaultOgImage: '/og-image.jpg', // 1200x630
   themeColor: '#0A1F44', // navy.900
-  twitterHandle: '@metrocitydiag', // placeholder
 
   contact: {
     phone: '+91-99573-57278',
@@ -163,7 +162,6 @@ export const defaultMetadata: Metadata = {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     images: [SITE.defaultOgImage],
-    creator: SITE.twitterHandle,
   },
   robots: {
     index: true,
@@ -176,8 +174,9 @@ export const defaultMetadata: Metadata = {
       'max-video-preview': -1,
     },
   },
+  // The favicon comes from app/favicon.ico (file convention); listing it here too
+  // would emit a second <link rel="icon">.
   icons: {
-    icon: [{ url: '/favicon.ico', sizes: 'any' }],
     apple: '/logo.png',
   },
   manifest: '/site.webmanifest',
@@ -319,8 +318,7 @@ export function buildMetadata(page: PageSeo): Metadata {
       title: page.title,
       description: page.description,
       images: [ogImage],
-      creator: SITE.twitterHandle,
-    },
+      },
   };
 }
 
@@ -393,12 +391,21 @@ export const medicalBusinessJsonLd = {
     { '@type': 'AdministrativeArea', name: 'Barak Valley' },
     { '@type': 'State', name: 'Assam' },
   ],
+  // Members of the schema.org MedicalSpecialty enumeration.
   medicalSpecialty: [
-    'Pathology',
-    'Radiology',
-    'Cardiology',
-    'DiagnosticRadiology',
-    'ClinicalLaboratory',
+    'https://schema.org/Pathology',
+    'https://schema.org/LaboratoryScience',
+    'https://schema.org/Radiography',
+    'https://schema.org/Cardiovascular',
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: SITE.contact.phone,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['en', 'hi', 'bn', 'as'],
+    },
   ],
   availableService: [
     { '@type': 'MedicalTest', name: 'Complete Blood Count (CBC)' },
@@ -413,26 +420,6 @@ export const medicalBusinessJsonLd = {
   ],
 };
 
-/** Organization schema for non-home pages. */
-export const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': ['Organization', 'MedicalOrganization'],
-  '@id': `${SITE.url}/#organization`,
-  name: SITE.name,
-  url: SITE.url,
-  logo: `${SITE.url}/logo.png`,
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      telephone: SITE.contact.phone,
-      contactType: 'customer service',
-      areaServed: 'IN',
-      availableLanguage: ['en', 'hi', 'bn', 'as'],
-    },
-  ],
-  sameAs: Object.values(SITE.social).filter(Boolean),
-};
-
 /** WebSite schema with sitelinks search. Drop on root layout. */
 export const websiteJsonLd = {
   '@context': 'https://schema.org',
@@ -444,6 +431,37 @@ export const websiteJsonLd = {
   inLanguage: SITE.language,
   publisher: { '@id': `${SITE.url}/#organization` },
 };
+
+/** Clinic tour video on the homepage (public/assets/business-video.mp4). */
+export const clinicVideoJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: `Inside ${SITE.name}, Silchar`,
+  description:
+    'A short silent tour of the Metro-City Diagnostics laboratory in Meherpur, Silchar: automated pathology analysers, sample handling and diagnostic equipment.',
+  thumbnailUrl: `${SITE.url}/assets/banner.webp`,
+  contentUrl: `${SITE.url}/assets/business-video.mp4`,
+  uploadDate: '2026-05-20', // first published on the site
+  duration: 'PT19S',
+  inLanguage: SITE.language,
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+
+/** ImageGallery for /gallery. */
+export function imageGalleryJsonLd(images: Array<{ src: string; alt: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: `${SITE.name} facility photos`,
+    url: `${SITE.url}/gallery`,
+    about: { '@id': `${SITE.url}/#organization` },
+    image: images.map((img) => ({
+      '@type': 'ImageObject',
+      contentUrl: `${SITE.url}${img.src}`,
+      caption: img.alt,
+    })),
+  };
+}
 
 /** Breadcrumb helper. */
 export function breadcrumbJsonLd(

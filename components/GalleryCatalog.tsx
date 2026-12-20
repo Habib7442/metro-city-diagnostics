@@ -4,12 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
-const IMAGES = [
-  '/assets/gallery/1.webp',
-  '/assets/gallery/2.webp',
-  '/assets/gallery/3.webp',
-  '/assets/gallery/4.webp',
-];
+import { galleryImages as IMAGES } from '@/lib/gallery';
 
 export default function GalleryCatalog() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -32,7 +27,7 @@ export default function GalleryCatalog() {
     <div className="space-y-10">
       {/* Gallery Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-        {IMAGES.map((src, index) => (
+        {IMAGES.map(({ src, alt }, index) => (
           <div
             key={src}
             onClick={() => setLightboxIndex(index)}
@@ -40,7 +35,7 @@ export default function GalleryCatalog() {
           >
             <Image
               src={src}
-              alt={`Metro-City Diagnostics Clinic Gallery Image ${index + 1}`}
+              alt={alt}
               fill
               sizes="(max-w-768px) 100vw, 50vw"
               priority={index < 2}
@@ -80,8 +75,8 @@ export default function GalleryCatalog() {
             {/* Viewport Frame */}
             <div className="relative aspect-[16/10] w-full max-h-[80vh] md:max-h-[85vh] bg-black overflow-hidden flex items-center justify-center">
               <Image
-                src={IMAGES[lightboxIndex]}
-                alt={`Metro-City Diagnostics Clinic Gallery Image ${lightboxIndex + 1}`}
+                src={IMAGES[lightboxIndex].src}
+                alt={IMAGES[lightboxIndex].alt}
                 fill
                 sizes="100vw"
                 className="object-contain"

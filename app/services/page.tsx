@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { Suspense } from 'react';
 import { services } from '@/lib/content';
 import ServicesCatalog from '@/components/ServicesCatalog';
-import { buildMetadata, pageSeo, jsonLdProps, organizationJsonLd } from '@/lib/seo';
+import { buildMetadata, pageSeo } from '@/lib/seo';
 
 // Construct page SEO metadata dynamically
 export const metadata: Metadata = buildMetadata(pageSeo.services);
@@ -11,7 +11,6 @@ export default function ServicesPage() {
   return (
     <div className="bg-[#FAFAFB] py-12 md:py-20 min-h-screen">
       {/* Dynamic Organization Schema */}
-      <script {...jsonLdProps(organizationJsonLd)} />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">

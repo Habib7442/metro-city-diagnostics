@@ -1,4 +1,4 @@
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { defaultMetadata, medicalBusinessJsonLd, websiteJsonLd, jsonLdProps } from "@/lib/seo";
@@ -7,22 +7,27 @@ import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import Maintenance from "@/components/Maintenance";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Fonts are self-hosted (app/fonts, Latin subset of the Fontsource variable
+// builds, SIL OFL 1.1) so builds never depend on reaching Google Fonts.
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-sans",
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+const fraunces = localFont({
+  src: "./fonts/fraunces-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-display",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
   variable: "--font-mono",
   display: "swap",
+  preload: false, // only used for a payment ID and the maintenance notice
 });
 
 export const metadata = defaultMetadata;

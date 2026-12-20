@@ -4,7 +4,6 @@ import DoctorsCatalog from '@/components/DoctorsCatalog';
 import {
   buildMetadata,
   jsonLdProps,
-  organizationJsonLd,
   doctorsJsonLd,
   breadcrumbJsonLd,
 } from '@/lib/seo';
@@ -26,13 +25,9 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function DoctorsPage() {
-  // Structured JSON-LD organization schema
-  const orgSchema = organizationJsonLd;
 
   return (
     <div className="bg-[#FAFAFB] py-12 md:py-20 min-h-screen">
-      {/* Schema Injection */}
-      <script {...jsonLdProps(orgSchema)} />
       <script {...jsonLdProps(doctorsJsonLd(doctorsData))} />
       <script
         {...jsonLdProps(

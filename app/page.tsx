@@ -19,7 +19,7 @@ import {
   Quote,
 } from 'lucide-react';
 import { featuredServices, reviews, packages } from '@/lib/content';
-import { SITE } from '@/lib/seo';
+import { SITE, jsonLdProps, clinicVideoJsonLd } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 import doctorsData from '@/lib/doctors.json';
 import { cn, formatINR } from '@/lib/utils';
@@ -717,6 +717,7 @@ export default function Home() {
 
       {/* 5. Video Media Showcase */}
       <section className="py-20 lg:py-28 bg-white border-y border-neutral-100">
+        <script {...jsonLdProps(clinicVideoJsonLd)} />
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left: Video */}

@@ -13,7 +13,7 @@ import {
   Sparkles 
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { SITE, buildMetadata, jsonLdProps, organizationJsonLd } from '@/lib/seo';
+import { SITE, buildMetadata } from '@/lib/seo';
 import { services, packages } from '@/lib/content';
 import doctorsData from '@/lib/doctors.json';
 
@@ -36,12 +36,9 @@ const testCount = services.filter((s) => s.category !== 'package').length;
 const packageCount = packages.length;
 
 export default function AboutPage() {
-  const orgSchema = organizationJsonLd;
 
   return (
     <div className="bg-[#FAFAFB] min-h-screen">
-      {/* Schema Injection */}
-      <script {...jsonLdProps(orgSchema)} />
 
       {/* Hero Banner Section */}
       <section className="bg-navy-950 text-white py-20 md:py-28 relative overflow-hidden">
