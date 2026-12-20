@@ -99,7 +99,7 @@ The progress tracker notes that 16 avatars were generated, and the logo has C2PA
 
 **R17. Gallery text doesn't match the photos (new finding)**
 `/gallery` is titled "Facility Wings & Imaging Suites" and promises pathology labs, radiography and sonography suites, but all four photos show the reception and waiting areas.
-→ Add photos of the lab and imaging rooms, or reword the page to describe what is shown.
+→ Add photos of the lab and imaging rooms, or reword the page to describe what is shown. *Kept as it is at the owner's request (20 Dec 2026).*
 
 **R10. No Content-Security-Policy**
 This was held back on purpose: it needs allow-lists for Razorpay, the Google Maps embed and the inline JSON-LD scripts.

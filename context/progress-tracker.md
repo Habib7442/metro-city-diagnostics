@@ -162,13 +162,12 @@
   * Added `clinicVideoJsonLd` (VideoObject, homepage; uploadDate = date the video was added to the repo) and `imageGalleryJsonLd` (/gallery). Gallery captions live in `lib/gallery.ts` and replace the "Gallery Image N" alt text.
   * Removed the placeholder Twitter handle and the duplicate favicon entry in `metadata.icons`.
   * Page weight re-measured at 24–25 KB compressed; no refactor needed.
-  * `GEO-AUDIT-REPORT.md` updated: R2, R4–R6, R11–R15 fixed; new R17 (gallery copy vs photos).
+  * `GEO-AUDIT-REPORT.md` updated: R2, R4–R6, R11–R15 fixed; new R17 (gallery copy vs photos). Owner decided 2026-12-20 to keep the gallery copy as it is.
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.
 
 ## Open Questions
-* `/gallery` copy promises labs and imaging suites but the 4 photos are waiting/reception areas: add lab photos or reword?
 * GEO audit facts still needed from the clinic: Google review count (rating confirmed as 4.9+); NABL status (FAQ hidden until confirmed); the lab director's name and registration number; whether to reword the vague "Our Certifications" sidebar on the About page.
 
 ## Architecture Decisions
