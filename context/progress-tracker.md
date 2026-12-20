@@ -148,7 +148,7 @@
 * GEO fixes, batch 7 (2026-12-20), metadata from the re-audit:
   * Homepage title/description shortened via `HOME_TITLE` / `HOME_DESCRIPTION` in `lib/seo.ts` (48 / 148 chars). `SITE.description` is still used in schema.
   * Service pages: `getServiceMetaDescription()` in `lib/service-answers.ts` builds a price-first description from whole sentences, capped at 160 chars (was the 40-character one-liner).
-  * Removed the doubled brand name from the About, Privacy and Terms titles (the layout template already appends it); About description trimmed to 158 chars.
+  * Removed the doubled brand name from the About, Privacy and Terms titles (the layout template already appends it); About description trimmed to 158 chars; /doctors description trimmed from 250 to 146 chars.
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.

@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = buildMetadata({
   title: 'Specialist Doctors in Silchar — Book an Appointment',
   description:
-    'Book specialist doctor appointments in Silchar at Metro-City Diagnostics, Meherpur: neurosurgery, urology, cardiology, pulmonology, internal medicine, gynaecology, ENT, paediatrics, orthopaedics, eye, psychiatry and surgery. See OPD timings and fees.',
+    'Book specialist doctors in Meherpur, Silchar: neurosurgery, urology, cardiology, gynaecology, ENT, paediatrics and more. See OPD timings and fees.',
   path: '/doctors',
   keywords: [
     'specialist doctors Silchar',
