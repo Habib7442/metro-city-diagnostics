@@ -85,6 +85,12 @@ export const SITE = {
   },
 } as const;
 
+/** Homepage <title> and meta description, sized for search results (~60 / ~155 chars). */
+export const HOME_TITLE = `${SITE.name} — Diagnostic Centre in Silchar`;
+export const HOME_DESCRIPTION =
+  'Blood tests, health packages, X-ray, ECG and ultrasound in Meherpur, Silchar. ' +
+  'Free home sample collection in Silchar. Open Mon–Sat, 7:30 AM–8:30 PM.';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Default <head> metadata (Next.js Metadata API)
 // ─────────────────────────────────────────────────────────────────────────────
@@ -92,10 +98,10 @@ export const SITE = {
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
+    default: HOME_TITLE,
     template: `%s | ${SITE.name}`,
   },
-  description: SITE.description,
+  description: HOME_DESCRIPTION,
   applicationName: SITE.name,
   generator: 'Next.js',
   keywords: [
@@ -141,8 +147,8 @@ export const defaultMetadata: Metadata = {
     locale: SITE.locale,
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [
       {
         url: SITE.defaultOgImage,
@@ -154,8 +160,8 @@ export const defaultMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [SITE.defaultOgImage],
     creator: SITE.twitterHandle,
   },

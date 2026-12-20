@@ -5,7 +5,7 @@ import { buildMetadata } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Privacy Policy — Metro-City Diagnostics',
+  title: 'Privacy Policy',
   description: 'Learn about our data collection, security measures, and privacy policies regarding your diagnostic tests and medical records.',
   path: '/privacy',
 });

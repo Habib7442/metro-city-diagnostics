@@ -18,9 +18,9 @@ import { services, packages } from '@/lib/content';
 import doctorsData from '@/lib/doctors.json';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About Metro-City Diagnostics — Meherpur, Silchar',
+  title: 'About Us — Diagnostic Centre in Meherpur, Silchar',
   description:
-    'Metro-City Diagnostics is a diagnostic centre in Meherpur, Silchar, established in January 2025: pathology tests, X-ray, ultrasound, ECG, EEG, health checkup packages, free home sample collection and specialist doctor OPDs.',
+    'Diagnostic centre in Meherpur, Silchar, since January 2025: pathology, X-ray, ultrasound, ECG, EEG, health packages, free home collection and specialist OPDs.',
   path: '/about',
   keywords: [
     'Metro-City Diagnostics Silchar',

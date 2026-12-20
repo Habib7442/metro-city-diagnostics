@@ -144,6 +144,11 @@
 * GEO fixes, batch 6 (2026-12-20), user delegated the copy decisions:
   * `BookingForm`: replaced "Secure, HIPAA-compliant patient diagnostics handling" (HIPAA is US law) with "Your details are used only to confirm your booking. Online payments are processed securely by Razorpay."
   * `app/about/page.tsx`: rewrote the overview, location, history, services and summary copy using only facts already on the site. Removed the "product testing" claims, the "leader in the Sonography Centres sector" claim, and the RCT / sinusitis / fistula "testing" line (specialist OPDs are now described accurately). Test, package and consultant counts are computed from content. Kept "Established 01-2025" and the "Our Certifications" sidebar unchanged (accreditation wording kept at the user's request).
+* GEO re-audit (2026-12-20): score 35 → 50/100; `GEO-AUDIT-REPORT.md` rewritten with fixed vs open items (R1–R16).
+* GEO fixes, batch 7 (2026-12-20), metadata from the re-audit:
+  * Homepage title/description shortened via `HOME_TITLE` / `HOME_DESCRIPTION` in `lib/seo.ts` (48 / 148 chars). `SITE.description` is still used in schema.
+  * Service pages: `getServiceMetaDescription()` in `lib/service-answers.ts` builds a price-first description from whole sentences, capped at 160 chars (was the 40-character one-liner).
+  * Removed the doubled brand name from the About, Privacy and Terms titles (the layout template already appends it); About description trimmed to 158 chars.
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.

@@ -5,7 +5,7 @@ import { buildMetadata } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Terms of Service — Metro-City Diagnostics',
+  title: 'Terms of Service',
   description: 'Review the terms and conditions for diagnostic testing, bookings, payments, and report collection at Metro-City Diagnostics.',
   path: '/terms',
 });

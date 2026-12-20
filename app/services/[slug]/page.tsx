@@ -4,7 +4,7 @@ import { Clock, ShieldCheck, ArrowLeft, HelpCircle, Phone, CheckCircle2 } from '
 import { services } from '@/lib/content';
 import { Button } from '@/components/ui/button';
 import { SITE, jsonLdProps, medicalTestJsonLd, breadcrumbJsonLd } from '@/lib/seo';
-import { getServiceIntro, getServiceFaqs } from '@/lib/service-answers';
+import { getServiceIntro, getServiceFaqs, getServiceMetaDescription } from '@/lib/service-answers';
 import FaqSection from '@/components/FaqSection';
 import type { Metadata } from 'next';
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${service.name} — Test Fee, Prep & Timings`,
-    description: service.shortDescription,
+    description: getServiceMetaDescription(service),
     alternates: {
       canonical: `${SITE.url}/services/${resolvedParams.slug}`,
     },
