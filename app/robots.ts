@@ -13,7 +13,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/admin/', '/_next/'],
+        // Do not block /_next/: it serves the JS, CSS and optimized images crawlers need to render pages.
+        disallow: ['/api/', '/admin/'],
       },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,

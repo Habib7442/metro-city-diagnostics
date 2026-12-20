@@ -112,12 +112,27 @@
 * Addressed audio/video validation guidelines: created a descriptive WebVTT track captions file (`public/assets/captions.vtt`) for the silent background clinic tour video, adding a default `<track>` node inside the `<video>` element.
 * Resolved React hydration mismatches on the homepage: hardcoded the static copyright year to `2026` in the footer component and implemented a timezone-independent date format helper (`formatDate`) for review timestamps to prevent rendering discrepancies between UTC build machines and user-local browsers.
 * Updated the footer Google Maps Location link to point directly to the verified Metro-City Diagnostics business location in Meherpur, Silchar.
+* Ran a GEO / AI-SEO / AEO audit (2026-12-20); findings and the 30-day plan are in `GEO-AUDIT-REPORT.md` (score 35/100).
+* GEO fixes, batch 1 (2026-12-20):
+  * `app/robots.ts`: stopped disallowing `/_next/`, so crawlers can load JS, CSS and `next/image` assets.
+  * `app/sitemap.ts`: removed the 404 `/reports`, added `/gallery`, dropped the build-time `lastModified`.
+  * `lib/seo.ts`: schema geo set to the verified Maps pin (24.8015045, 92.7856508); schema `image` now `/og-image.jpg` (was a 404); added `hasMap`; removed the missing `favicon.svg` / `apple-touch-icon.png` (apple icon now `/logo.png`); `medicalTestJsonLd` no longer misuses `usedToDiagnose` / `preparation`.
+  * Added `public/llms.txt`.
+  * `app/page.tsx`: the "Starting from" package banner now derives its price from `packages` (was a stale ₹1,100).
+  * `app/doctors/page.tsx`: title and description cover all specialties instead of one doctor.
+  * `next.config.ts`: added X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy headers. CSP deferred (needs Razorpay / Maps / JSON-LD allow-lists).
+* GEO fixes, batch 2 (2026-12-20), using facts confirmed by the user:
+  * Rating unified to "4.9+ on Google" via `SITE.ratings` (navbar, About page, trust badges). Schema `aggregateRating` removed (self-served ratings are against Google policy; review count not confirmed).
+  * Founding date confirmed as January 2025: `SITE.foundingDate` added to the `MedicalBusiness` schema; "20+ years" badge changed to "Est. 2025".
+  * Home sample collection confirmed free within Silchar; FAQ answer updated.
+  * Added `components/FaqSection.tsx` (native `<details>`, server-rendered) on the homepage (with `FAQPage` schema) and `/contact` (without, to avoid duplicate markup). `Faq.hidden` / `publishedFaqs` keep the unconfirmed NABL question off the site.
+  * Accreditation wording left unchanged at the user's request.
 
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.
 
 ## Open Questions
-* None. All questions have been resolved in direct collaboration with the user.
+* GEO audit facts still needed from the clinic: Google review count (rating confirmed as 4.9+); NABL status (FAQ hidden until confirmed); whether the About-page services (RCT, sinusitis, fistula treatment, "product testing") are really offered; the lab director's name and registration number.
 
 ## Architecture Decisions
 * **Tailwind v4 Setup:** Adopted Tailwind v4 CSS configuration via the `@theme` directive inside `app/globals.css` rather than a standard root `tailwind.config.ts`.
@@ -126,4 +141,4 @@
 
 ## Session Notes
 * Setup of the root context folder is complete. The system will leverage these files to manage build context across sessions.
-* **Maintenance Mode (2026-10-30):** Site-wide maintenance notice enabled via `components/Maintenance.tsx`. In `app/layout.tsx`, Navbar, page content, Footer and MobileStickyBar are commented out (not deleted). To restore, uncomment that block and its imports, and remove `<Maintenance />`.
+* **Maintenance Mode (2026-10-30, since lifted):** The site-wide notice in `components/Maintenance.tsx` is currently disabled: `<Maintenance />` is commented out in `app/layout.tsx` and the normal site is live. To re-enable it, uncomment `<Maintenance />` and comment out Navbar, page content, Footer and MobileStickyBar.

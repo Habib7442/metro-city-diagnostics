@@ -58,20 +58,24 @@ export const SITE = {
   },
 
   geo: {
-    // Approximate — replace with exact coordinates from Google Business Profile.
-    latitude: 24.8333,
-    longitude: 92.7789,
+    // Exact pin of the verified Google Maps place (see social.googleMaps).
+    latitude: 24.8015045,
+    longitude: 92.7856508,
   },
 
   hours: [
     { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], opens: '07:30', closes: '20:30' },
   ],
 
+  // Single source of truth for the Google rating shown on the site (confirmed by the
+  // clinic as 4.9+). Not emitted as schema aggregateRating: self-served ratings on a
+  // LocalBusiness's own site are against Google's review-snippet policy.
   ratings: {
-    ratingValue: 4.8,
-    reviewCount: 824,
-    bestRating: 5,
+    display: '4.9+',
+    source: 'Google',
   },
+
+  foundingDate: '2025-01',
 
   social: {
     facebook: '', // 'https://facebook.com/metrocitydiagnostics'
@@ -167,11 +171,8 @@ export const defaultMetadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-touch-icon.png',
+    icon: [{ url: '/favicon.ico', sizes: 'any' }],
+    apple: '/logo.png',
   },
   manifest: '/site.webmanifest',
   verification: {
@@ -358,8 +359,9 @@ export const medicalBusinessJsonLd = {
   url: SITE.url,
   telephone: SITE.contact.phone,
   email: SITE.contact.email,
-  image: `${SITE.url}/og/default.png`,
+  image: `${SITE.url}${SITE.defaultOgImage}`,
   logo: `${SITE.url}/logo.png`,
+  hasMap: SITE.social.googleMaps,
   priceRange: '₹₹',
   currenciesAccepted: 'INR',
   paymentAccepted: 'Cash, UPI, Card',
@@ -377,12 +379,7 @@ export const medicalBusinessJsonLd = {
     longitude: SITE.geo.longitude,
   },
   openingHoursSpecification,
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: SITE.ratings.ratingValue,
-    reviewCount: SITE.ratings.reviewCount,
-    bestRating: SITE.ratings.bestRating,
-  },
+  foundingDate: SITE.foundingDate,
   sameAs: Object.values(SITE.social).filter(Boolean),
   areaServed: [
     { '@type': 'City', name: 'Silchar' },
@@ -483,9 +480,16 @@ export function medicalTestJsonLd(test: {
     '@context': 'https://schema.org',
     '@type': 'MedicalTest',
     name: test.name,
-    description: test.description,
-    ...(test.sampleType && { usedToDiagnose: test.sampleType }),
-    ...(test.preparation && { preparation: test.preparation }),
+    // Sample type and preparation are folded into the description: schema.org has no
+    // MedicalTest property for them (usedToDiagnose expects a condition, and
+    // preparation belongs to MedicalProcedure).
+    description: [
+      test.description,
+      test.sampleType && `Sample type: ${test.sampleType}.`,
+      test.preparation && `Preparation: ${test.preparation}.`,
+    ]
+      .filter(Boolean)
+      .join(' '),
     ...(test.price && {
       offers: {
         '@type': 'Offer',

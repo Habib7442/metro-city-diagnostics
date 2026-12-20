@@ -4,11 +4,19 @@ import DoctorsCatalog from '@/components/DoctorsCatalog';
 import { buildMetadata, jsonLdProps, organizationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Dr. Debanjali Das & Specialized Consultants — Book Appointment',
+  title: 'Specialist Doctors in Silchar — Book an Appointment',
   description:
-    'Book consultation appointments at Metro-City Diagnostics. Consult Dr. Debanjali Das (MD Medicine), Consultant Medicine Specialist, for trusted general physician healthcare in Silchar.',
+    'Book specialist doctor appointments in Silchar at Metro-City Diagnostics, Meherpur: neurosurgery, urology, cardiology, pulmonology, internal medicine, gynaecology, ENT, paediatrics, orthopaedics, eye, psychiatry and surgery. See OPD timings and fees.',
   path: '/doctors',
-  keywords: ['pathologist Silchar', 'radiologist Silchar', 'diagnostic consultant Silchar'],
+  keywords: [
+    'specialist doctors Silchar',
+    'neurosurgeon Silchar',
+    'urologist Silchar',
+    'cardiologist Silchar',
+    'gynaecologist Silchar',
+    'ENT doctor Silchar',
+    'doctor appointment Silchar',
+  ],
 });
 
 export default function DoctorsPage() {

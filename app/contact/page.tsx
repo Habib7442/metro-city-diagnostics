@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Phone, Mail, MapPin, Clock, Compass, ExternalLink } from 'lucide-react';
 import { SITE, buildMetadata, pageSeo, jsonLdProps, organizationJsonLd } from '@/lib/seo';
 import ContactForm from '@/components/ContactForm';
+import FaqSection from '@/components/FaqSection';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Contact Us & Location Directions — Birbal Bazar, Silchar',
@@ -150,6 +151,11 @@ export default function ContactPage() {
             <ContactForm />
           </div>
         </div>
+      </div>
+
+      {/* FAQ (schema is emitted on the homepage only, to avoid duplicate FAQPage markup) */}
+      <div className="mt-16 md:mt-20">
+        <FaqSection idPrefix="contact" />
       </div>
     </div>
   );

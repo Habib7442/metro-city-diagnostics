@@ -67,7 +67,7 @@ export default function Navbar() {
                 />
               </svg>
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-neutral-100">4.9</span>
+                <span className="font-bold text-neutral-100">{SITE.ratings.display}</span>
                 <div className="flex gap-0.5 text-gold-500">
                   <Star className="h-3 w-3 fill-current" />
                   <Star className="h-3 w-3 fill-current" />

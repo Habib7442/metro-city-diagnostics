@@ -18,11 +18,12 @@ import {
   Award,
   Quote,
 } from 'lucide-react';
-import { featuredServices, reviews } from '@/lib/content';
+import { featuredServices, reviews, packages } from '@/lib/content';
 import { SITE } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 import doctorsData from '@/lib/doctors.json';
 import { cn } from '@/lib/utils';
+import FaqSection from '@/components/FaqSection';
 
 // Helper to format ISO dates in a timezone-independent way to prevent hydration mismatch
 const formatDate = (dateStr: string) => {
@@ -78,6 +79,14 @@ const getAvatarGradient = (name: string) => {
   ];
   return gradients[hash % gradients.length];
 };
+
+// Cheapest MM B2B package (Silver / Gold / Platinum) for the "Starting from" banner,
+// derived from content so the price cannot go stale.
+const startingB2BPackage = packages
+  .filter((p) => p.name.startsWith('MM B2B'))
+  .reduce((min, p) => (p.price < min.price ? p : min));
+
+const formatINR = (n: number) => n.toLocaleString('en-IN');
 
 const GALLERY_THUMBNAILS = [
   '/assets/gallery/1.webp',
@@ -686,7 +695,12 @@ export default function Home() {
                 <div className="text-left sm:text-right mb-6">
                   <p className="text-xs text-neutral-400">Starting from just</p>
                   <p className="text-3xl font-extrabold text-white mt-1">
-                    ₹1,100 <span className="text-sm text-neutral-400 line-through">₹2,940</span>
+                    ₹{formatINR(startingB2BPackage.price)}{' '}
+                    {startingB2BPackage.originalPrice && (
+                      <span className="text-sm text-neutral-400 line-through">
+                        ₹{formatINR(startingB2BPackage.originalPrice)}
+                      </span>
+                    )}
                   </p>
                 </div>
                 <div className="flex gap-4 w-full sm:w-auto">
@@ -873,6 +887,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 6.5 FAQ (answer-first content + FAQPage schema) */}
+      <FaqSection idPrefix="home" withSchema />
 
       {/* 7. Local Map Embed & Directions */}
       <section className="py-20 lg:py-28 bg-white border-t border-neutral-100">

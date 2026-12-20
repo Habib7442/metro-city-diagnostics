@@ -13,7 +13,7 @@ import {
   Sparkles 
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { buildMetadata, jsonLdProps, organizationJsonLd } from '@/lib/seo';
+import { SITE, buildMetadata, jsonLdProps, organizationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'About Metro-City Diagnostics — Meherpur, Silchar',
@@ -109,7 +109,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <p className="text-neutral-600 text-sm sm:text-base leading-relaxed mb-6">
-                  Since its founding, Metro-City Diagnostics has been a leader in the Sonography Centres sector, consistently earning the trust of its clients through a commitment to accuracy and patient care. With a high rating of 5.0 stars based on 323 reviews, the center continues to be a cornerstone for healthcare needs, recognized for its dedication to patient and client satisfaction.
+                  Since its founding, Metro-City Diagnostics has been a leader in the Sonography Centres sector, consistently earning the trust of its clients through a commitment to accuracy and patient care. With a {SITE.ratings.display} star rating on {SITE.ratings.source}, the center continues to be a cornerstone for healthcare needs, recognized for its dedication to patient and client satisfaction.
                 </p>
 
                 {/* Trust and Reviews Stats Display */}
@@ -120,12 +120,18 @@ export default function AboutPage() {
                     ))}
                   </div>
                   <div className="text-xs sm:text-sm font-semibold text-navy-950">
-                    5.0 / 5.0 Star Rating
+                    {SITE.ratings.display} Star Rating
                   </div>
                   <div className="h-4 w-px bg-neutral-300 hidden sm:block" />
-                  <div className="text-xs sm:text-sm text-neutral-500">
-                    Based on 323 Verified Customer Reviews
-                  </div>
+                  <a
+                    href={SITE.social.googleBusiness}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    id="about-google-reviews"
+                    className="text-xs sm:text-sm text-neutral-500 hover:text-navy-900 underline underline-offset-2"
+                  >
+                    Read our reviews on {SITE.ratings.source}
+                  </a>
                 </div>
               </div>
 
@@ -258,8 +264,7 @@ export default function AboutPage() {
                 </h3>
                 <ul className="space-y-4">
                   {[
-                    '5.0 Star Rated Quality Care',
-                    '323 Verified Customer Reviews',
+                    `${SITE.ratings.display} Star Rated on ${SITE.ratings.source}`,
                     'Accurate Sonography Screening',
                     'Reliable Product Testing Diagnostics',
                     'Expert Licensed Pathologist Audits'

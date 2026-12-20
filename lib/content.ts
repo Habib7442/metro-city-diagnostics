@@ -501,6 +501,8 @@ export type Faq = {
   question: string;
   answer: string;
   category: 'general' | 'booking' | 'reports' | 'home-collection' | 'payment';
+  /** Hidden FAQs are kept for editing but never rendered or put in FAQPage schema. */
+  hidden?: boolean;
 };
 
 export const faqs: Faq[] = [
@@ -526,7 +528,7 @@ export const faqs: Faq[] = [
     category: 'home-collection',
     question: 'Do you offer home sample collection?',
     answer:
-      'Yes — we offer home sample collection across Silchar city. A small additional fee applies. Book through the website or call us.',
+      'Yes. Home sample collection is free anywhere in Silchar city, Monday to Saturday. A trained phlebotomist collects your blood or urine sample at home. Book online or call 099573 57278.',
   },
   {
     category: 'payment',
@@ -538,6 +540,8 @@ export const faqs: Faq[] = [
     question: 'Are you NABL accredited?',
     answer:
       '[Update with actual accreditation status.] We follow strict quality protocols and participate in external quality assurance programs.',
+    // Hidden until the clinic confirms its accreditation status.
+    hidden: true,
   },
   {
     category: 'booking',
@@ -547,8 +551,11 @@ export const faqs: Faq[] = [
   },
 ];
 
+/** FAQs that are shown on the site and emitted as FAQPage schema. */
+export const publishedFaqs = faqs.filter((f) => !f.hidden);
+
 // ─────────────────────────────────────────────────────────────────────────────
-// Reviews (5.0 rating, 323+ reviews)
+// Reviews (selected Google reviews)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type Review = {
@@ -659,8 +666,8 @@ export const footerNav = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const trustBadges = [
-  { label: '5.0★ rated', sub: '323+ verified reviews' },
-  { label: '20+ years', sub: 'Serving Silchar' },
+  { label: '4.9+★ rated', sub: 'On Google' },
+  { label: 'Est. 2025', sub: 'Serving Silchar' },
   { label: 'NABL', sub: 'Quality assured' }, // verify
   { label: 'Home collection', sub: 'Free across Silchar' },
 ] as const;
