@@ -164,6 +164,11 @@
   * Page weight re-measured at 24–25 KB compressed; no refactor needed.
   * `GEO-AUDIT-REPORT.md` updated: R2, R4–R6, R11–R15 fixed; new R17 (gallery copy vs photos). Owner decided 2026-12-20 to keep the gallery copy as it is.
 
+* Indexing fix (2026-12-25), from the Search Console coverage export (39 "Discovered – currently not indexed", 1 "Crawled – currently not indexed", 7 indexed as of 21 Dec):
+  * Root cause: nothing in the server HTML linked to the 38 `/services/[slug]` pages. `/services` was prerendered while `ServicesCatalog` calls `useSearchParams`, so the catalogue was client-rendered (HTML only had the "Loading Diagnostics Catalog..." fallback), and catalogue and homepage cards only linked to `/book?test=`.
+  * `app/services/page.tsx` now calls `connection()` (per-request render, per the Next 16 useSearchParams docs), so the full catalogue, including filtered `?category=` / `?q=` views, is in the HTML.
+  * Service card titles (catalogue and homepage) link to `/services/{slug}`, plus a "View details, preparation & FAQs" link under Book Now. Homepage doctor names link to `/doctors/{id}`.
+
 ## Next Up
 * Await user confirmation of the full-width horizontal scrolling gallery and layout styles.
 

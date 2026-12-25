@@ -340,7 +340,9 @@ export default function Home() {
                       )}
                       <div>
                         <h3 className="text-lg font-bold text-navy-900 leading-tight group-hover/card:text-gold-600 transition-colors">
-                          {entry.doctor.name}
+                          <Link id={`home-doctor-link-${entry.id}`} href={`/doctors/${entry.id}`} className="hover:underline underline-offset-2">
+                            {entry.doctor.name}
+                          </Link>
                         </h3>
                         <p className="text-xs font-semibold text-gold-700 tracking-wider uppercase mt-1">
                           {entry.doctor.designation}
@@ -559,7 +561,9 @@ export default function Home() {
                       )}
                     </div>
                     <h3 className={cn("text-lg font-bold mb-2 leading-snug transition-colors", titleStyle)}>
-                      {service.name}
+                      <Link id={`home-service-title-link-${service.slug}`} href={`/services/${service.slug}`} className="hover:underline underline-offset-2">
+                        {service.name}
+                      </Link>
                     </h3>
                     {service.category === 'package' && service.includes ? (
                       <div className="mb-6 space-y-3.5">
@@ -650,13 +654,20 @@ export default function Home() {
                         </span>
                       )}
                     </div>
-                    <div className="mt-2">
+                    <div className="mt-2 space-y-2">
                       <Button
                         asChild
                         className={cn("w-full font-bold rounded h-12 text-sm shadow-sm transition-all", buttonStyle)}
                       >
                         <Link href={`/book?test=${service.slug}`}>Book Now</Link>
                       </Button>
+                      <Link
+                        id={`home-service-details-link-${service.slug}`}
+                        href={`/services/${service.slug}`}
+                        className="block text-center text-xs font-bold text-navy-900 hover:text-gold-700 underline underline-offset-2"
+                      >
+                        View details, preparation &amp; FAQs
+                      </Link>
                     </div>
                   </div>
                 </div>
